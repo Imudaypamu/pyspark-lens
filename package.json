@@ -1,0 +1,51 @@
+{
+  "name": "pyspark-lens",
+  "displayName": "PySpark Lens",
+  "description": "Static analyzer for PySpark & AWS Glue jobs: 20 performance, reliability and security rules, quick fixes, and a workspace health dashboard.",
+  "version": "1.0.0",
+  "publisher": "imudaypamu",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": { "color": "#1757ac", "theme": "dark" },
+  "repository": { "type": "git", "url": "https://github.com/Imudaypamu/pyspark-lens.git" },
+  "bugs": { "url": "https://github.com/Imudaypamu/pyspark-lens/issues" },
+  "homepage": "https://github.com/Imudaypamu/pyspark-lens#readme",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Linters", "Data Science", "Visualization"],
+  "keywords": ["pyspark", "spark", "aws glue", "emr", "databricks", "linter", "data engineering", "performance"],
+  "main": "./extension.js",
+  "activationEvents": ["onLanguage:python", "workspaceContains:**/*.ipynb"],
+  "contributes": {
+    "commands": [
+      { "command": "pysparkLens.openDashboard", "title": "Open Workspace Dashboard", "category": "PySpark Lens", "icon": "$(dashboard)" },
+      { "command": "pysparkLens.analyzeFile", "title": "Analyze Current File", "category": "PySpark Lens", "icon": "$(zap)" },
+      { "command": "pysparkLens.disableRule", "title": "Disable Rule", "category": "PySpark Lens" }
+    ],
+    "menus": {
+      "editor/title": [
+        { "command": "pysparkLens.openDashboard", "when": "resourceLangId == python", "group": "navigation@90" }
+      ],
+      "editor/context": [
+        { "command": "pysparkLens.analyzeFile", "when": "resourceLangId == python", "group": "z_pyspark@1" }
+      ],
+      "commandPalette": [
+        { "command": "pysparkLens.disableRule", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "PySpark Lens",
+      "properties": {
+        "pysparkLens.enable": { "type": "boolean", "default": true, "description": "Enable live diagnostics in Python editors." },
+        "pysparkLens.analyzeAllPython": { "type": "boolean", "default": false, "description": "Analyze every Python file, not only files that import pyspark/awsglue or use a SparkSession." },
+        "pysparkLens.disabledRules": { "type": "array", "items": { "type": "string" }, "default": [], "description": "Rule IDs to disable, e.g. [\"PSL016\"]." },
+        "pysparkLens.severityOverrides": { "type": "object", "default": {}, "additionalProperties": { "type": "string", "enum": ["critical", "serious", "warning", "info", "hint"] }, "description": "Override severity per rule, e.g. {\"PSL001\": \"serious\"}." },
+        "pysparkLens.exclude": { "type": "string", "default": "", "description": "Glob of files to exclude from workspace scans (default excludes venv, node_modules, build folders)." },
+        "pysparkLens.maxFiles": { "type": "number", "default": 3000, "description": "Maximum number of files to scan for the dashboard." }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node test/run.js",
+    "package": "npx @vscode/vsce package"
+  }
+}
