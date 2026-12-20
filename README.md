@@ -6,6 +6,8 @@
 
 > Catch the `collect()` that OOMs the driver, the `withColumn` loop that explodes your plan, and the hard-coded S3 key, **before** the job hits EMR or Glue.
 
+© 2026 Imudaypamu · Source: [github.com/Imudaypamu/pyspark-lens](https://github.com/Imudaypamu/pyspark-lens)
+
 ---
 
 ## Features
@@ -153,5 +155,5 @@ Workflow: `feature/*` → `develop` → `release` → `main` (tagged `vX.Y.Z`).
 
 ## License
 
-[MIT](LICENSE) © Imudaypamu
+[MIT](LICENSE) · © 2026 Imudaypamu · Source: [github.com/Imudaypamu/pyspark-lens](https://github.com/Imudaypamu/pyspark-lens)
 <!-- common:end -->
